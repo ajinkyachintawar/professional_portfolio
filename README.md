@@ -1,35 +1,17 @@
-# Ajinkya Chintawar — Portfolio
+# Ajinkya Chintawar, portfolio
 
-Personal portfolio: eight projects with their mechanisms, evidence and limits, plus two interactive explanations that run ports of the projects' real decision rules on fictional input.
-
-## Stack
-
-- React 19 + Vite 8, plain CSS with custom properties (`src/index.css`). No UI or animation library.
-- Fonts: Instrument Sans and IBM Plex Mono from Google Fonts.
-- Hash routing: case studies live at `#/work/<id>`.
-- Hosting target: Netlify (`netlify.toml`, `public/_headers`).
+One page. Thousands of dots start as a day of electricity price forecasts, then turn into each piece of work as you scroll. A plain project list follows.
 
 ## Structure
 
-```
-src/
-├── content.js              # every public claim on the site
-├── App.jsx                 # header, routing, page transitions, entrance reveal
-├── components/
-│   ├── Home.jsx            # intro, selected work, skills, all projects, about, contact
-│   ├── CaseStudy.jsx       # one page per project
-│   ├── Flow.jsx            # pipeline diagram + colour key
-│   ├── EvidenceGate.jsx    # AdversarialCI evidence-gate scene (hero + case study)
-│   ├── ApexRouter.jsx      # APEX-1 interactive gate (case study)
-│   └── bits.jsx
-├── lib/
-│   ├── route.js            # hash parsing
-│   ├── mechanisms.js       # ported AdversarialCI / APEX-1 rules + sample data
-│   ├── motion.js           # reduced-motion, in-view and reveal helpers
-│   └── *.check.js          # `npm test`
-public/                     # favicon, apple-touch-icon, og.png, _headers
-DESIGN.md                   # design system as shipped
-```
+- `index.html`: all the words on the site.
+- `src/site/main.js`: the dots (WebGL, no libraries). Each scene is a list of positions; scrolling moves the dots between them.
+- `src/site/auction.js`: Auction Desk forecast sample and the model comparison. Own model output only, no market prices.
+- `src/site/dots.js`: 9,000 sampled planning applications (Department of Housing, CC BY 4.0), rounded to 1 km.
+- `src/site/style.css`: colours are the variables at the top.
+- `src/App.jsx`, `src/components`, `src/content.js`: the previous React site. Not part of the build; kept until it is no longer needed.
+
+Old links to `#/work/<id>` go to the same project in the list.
 
 ## Local development
 
