@@ -33,7 +33,8 @@ function build(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;cv.style.height=
  const sky=secs[0].querySelector('.cap').getBoundingClientRect().bottom-secs[0].getBoundingClientRect().top+(m?34:H*.05),deep=H-sky,py0=v=>sky+(hi-v)/(hi-lo)*deep*.62,step=W/47;
  const at0=(t,k)=>{const q=Math.min(46,Math.floor(t*47)),f=t*47-q;return DESK[q][k]*(1-f)+DESK[q+1][k]*f};
  for(let i=0;i<N;i++){const t=(i+u[i])/N,mid=py0(at0(t,1)),k=i%9;S[0].x[i]=t*47*step;
-  if(k<2){S[0].y[i]=py0(at0(t,0)+(at0(t,2)-at0(t,0))*late[i]);S[0].c[i]=1}else if(k<4)S[0].y[i]=mid+(v[i]-.5)*2;else S[0].y[i]=mid+Math.pow(late[i],2.7)*(H-mid)}
+  if(k<2){S[0].y[i]=py0(at0(t,0)+(at0(t,2)-at0(t,0))*late[i]);S[0].c[i]=1}else if(k<4)S[0].y[i]=mid+(v[i]-.5)*2;// Phones: thin to nothing above the browser toolbar, which would otherwise cut the dots in a straight line.
+  else S[0].y[i]=mid+(m?Math.pow(late[i],1.6)*v[i]*(boxH-mid):Math.pow(late[i],2.7)*(H-mid))}
  // grid of questions, exactly 5% marked
  const gw=m?W-pad*2:Math.min(W-pad*2-430-W*.07,H*1.05),gh=m?H*.36:H*.72,cols=Math.round(Math.sqrt(N*gw/gh)),gs=gw/cols,rows=Math.ceil(N/cols),gy=m?H*.08:(H-rows*gs)/2;
  const mark=new Set([...Array(N).keys()].sort((a,b)=>u[a]-u[b]).slice(0,Math.round(N*.05)));
